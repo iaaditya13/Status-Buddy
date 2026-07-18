@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subscribe to StatusBuddy Pro</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- Supabase CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Razorpay SDK -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  
+  <style>
+    .auth-container {
+      max-width: 400px;
+      margin: 100px auto;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .auth-container h2 {
+      margin-bottom: 1.5rem;
+    }
+    .input-group {
+      margin-bottom: 1rem;
+      text-align: left;
+    }
+    .input-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 1rem;
+      background: #5856D6;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover {
+      background: #4644B2;
+    }
+    .btn-submit:disabled {
+      background: #a0a0a0;
+      cursor: not-allowed;
+    }
+    .hidden {
+      display: none;
+    }
+    .error-msg {
+      color: #ff3b30;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+    .success-msg {
+      color: #34c759;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+    .pro-card {
+      background: linear-gradient(135deg, #5856D6, #FF2D55);
+      color: white;
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .pro-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .pro-card p {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body style="background: #f8f9fa;">
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">Status<span>Buddy</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="auth-container" id="auth-box">
+      
+      <!-- Step 1: Phone Number -->
+      <div id="step-phone">
+        <h2>Log In or Sign Up</h2>
+        <p style="margin-bottom: 1.5rem; color: #666;">Enter your phone number to manage your subscription.</p>
+        <div id="phone-error" class="error-msg"></div>
+        <div class="input-group">
+          <label>Phone Number (with +91)</label>
+          <input type="tel" id="phone-input" placeholder="+919876543210" />
+        </div>
+        <button class="btn-submit" id="btn-send-otp" onclick="sendOTP()">Send OTP</button>
+      </div>
+
+      <!-- Step 2: OTP Verification -->
+      <div id="step-otp" class="hidden">
+        <h2>Verify OTP</h2>
+        <p style="margin-bottom: 1.5rem; color: #666;">Enter the code sent to your phone.</p>
+        <div id="otp-error" class="error-msg"></div>
+        <div class="input-group">
+          <label>6-Digit Code</label>
+          <input type="number" id="otp-input" placeholder="123456" />
+        </div>
+        <button class="btn-submit" id="btn-verify-otp" onclick="verifyOTP()">Verify Code</button>
+      </div>
+
+      <!-- Step 3: Subscription Checkout -->
+      <div id="step-checkout" class="hidden">
+        <div class="pro-card">
+          <h3>StatusBuddy Pro</h3>
+          <p>₹250 / month</p>
+        </div>
+        <p style="margin-bottom: 1.5rem; color: #666;">Unlock unlimited downloads, premium templates, and remove all ads.</p>
+        <div id="checkout-error" class="error-msg"></div>
+        <button class="btn-submit" id="btn-subscribe" onclick="startCheckout()">Pay with Razorpay</button>
+        <button class="btn-submit" id="btn-logout" onclick="logout()" style="margin-top: 1rem; background: #e0e0e0; color: #333;">Sign Out</button>
+      </div>
+
+      <!-- Step 4: Success -->
+      <div id="step-success" class="hidden">
+        <div class="pro-card" style="background: #34c759;">
+          <h3>Payment Successful! 🎉</h3>
+          <p>Your account is now upgraded to Pro.</p>
+        </div>
+        <p style="margin-bottom: 1.5rem; color: #666;">You can now open the AttitudeStatus app on your phone to enjoy your premium features!</p>
+        <button class="btn-submit" onclick="window.location.href='index.html'">Back to Home</button>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/subscribe.js"></script>
+</body>
+</html>
